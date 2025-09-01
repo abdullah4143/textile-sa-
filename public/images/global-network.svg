@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="globalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B365D;stop-opacity:0.05" />
+      <stop offset="100%" style="stop-color:#E67E22;stop-opacity:0.05" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="400" fill="url(#globalGrad)" />
+  
+  <!-- Globe outline -->
+  <g transform="translate(300, 200)">
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#1B365D" stroke-width="3"/>
+    
+    <!-- Meridian lines -->
+    <ellipse cx="0" cy="0" rx="80" ry="20" fill="none" stroke="#E67E22" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="0" cy="0" rx="80" ry="40" fill="none" stroke="#E67E22" stroke-width="1.5" opacity="0.5"/>
+    <ellipse cx="0" cy="0" rx="80" ry="60" fill="none" stroke="#E67E22" stroke-width="1" opacity="0.3"/>
+    
+    <!-- Latitude lines -->
+    <line x1="-80" y1="0" x2="80" y2="0" stroke="#E67E22" stroke-width="2" opacity="0.7"/>
+    <line x1="-70" y1="-40" x2="70" y2="-40" stroke="#E67E22" stroke-width="1.5" opacity="0.5"/>
+    <line x1="-70" y1="40" x2="70" y2="40" stroke="#E67E22" stroke-width="1.5" opacity="0.5"/>
+    
+    <!-- Continents (simplified) -->
+    <g fill="none" stroke="#1B365D" stroke-width="2" opacity="0.6">
+      <!-- North America -->
+      <path d="M -50 -30 Q -40 -40 -30 -30 Q -20 -35 -10 -30"/>
+      <!-- Europe -->
+      <path d="M -10 -40 Q 0 -45 10 -40"/>
+      <!-- Asia -->
+      <path d="M 10 -40 Q 30 -50 50 -30"/>
+      <!-- Africa -->
+      <path d="M -10 -20 Q 0 0 5 20"/>
+      <!-- South America -->
+      <path d="M -40 20 Q -30 40 -20 50"/>
+      <!-- Australia -->
+      <path d="M 40 30 Q 50 35 55 40"/>
+    </g>
+  </g>
+  
+  <!-- Connection lines to different regions -->
+  <g stroke="#E67E22" stroke-width="2" opacity="0.4" stroke-dasharray="5,5">
+    <line x1="150" y1="100" x2="220" y2="150"/>
+    <line x1="450" y1="120" x2="380" y2="170"/>
+    <line x1="100" y1="300" x2="210" y2="260"/>
+    <line x1="500" y1="320" x2="390" y2="270"/>
+  </g>
+  
+  <!-- Regional markers -->
+  <circle cx="150" cy="100" r="4" fill="#E67E22"/>
+  <circle cx="450" cy="120" r="4" fill="#E67E22"/>
+  <circle cx="100" cy="300" r="4" fill="#E67E22"/>
+  <circle cx="500" cy="320" r="4" fill="#E67E22"/>
+  
+  <!-- Text -->
+  <text x="300" y="320" text-anchor="middle" fill="#1B365D" font-family="serif" font-size="22" font-weight="bold">
+    Global Reach
+  </text>
+  <text x="300" y="345" text-anchor="middle" fill="#666" font-family="sans-serif" font-size="14">
+    Serving 50+ Countries Worldwide
+  </text>
+  
+  <!-- Country labels -->
+  <g fill="#666" font-family="sans-serif" font-size="10" text-anchor="middle">
+    <text x="150" y="90">USA</text>
+    <text x="450" y="110">Europe</text>
+    <text x="100" y="315">South America</text>
+    <text x="500" y="335">Asia Pacific</text>
+  </g>
+</svg>

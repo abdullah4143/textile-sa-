@@ -1,0 +1,19 @@
+<svg width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="#F8F6F0"/>
+  <defs>
+    <pattern id="linen-weave" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="30" height="30" fill="#F8F6F0"/>
+      <rect x="0" y="14" width="30" height="2" fill="#C6A667" opacity="0.3"/>
+      <rect x="14" y="0" width="2" height="30" fill="#C6A667" opacity="0.3"/>
+    </pattern>
+    <pattern id="fabric-texture" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#C6A667" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="400" fill="url(#linen-weave)"/>
+  <rect width="600" height="400" fill="url(#fabric-texture)"/>
+  <circle cx="300" cy="200" r="80" fill="#C6A667" opacity="0.9"/>
+  <text x="300" y="215" text-anchor="middle" font-family="serif" font-size="36" font-weight="bold" fill="white">T</text>
+  <text x="300" y="290" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#0B1F3A" font-weight="600">Premium Textile Products</text>
+  <text x="300" y="310" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0B1F3A" opacity="0.7">Quality Fabrics • Linen • Terry • Home Textiles</text>
+</svg>
