@@ -10,7 +10,7 @@ export const BRAND_COLORS = {
   secondary: '#E67E22',    // Warm accent orange for highlights, hover states
   
   // Neutral Colors
-  background: '#F9F9F9',   // Light neutral for sections and readability
+  background: '#F9F6EE',   // Light warm neutral for sections and readability
   white: '#FFFFFF',        // Pure white for cards and clean sections
   
   // Text Colors

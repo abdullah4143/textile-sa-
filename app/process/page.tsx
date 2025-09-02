@@ -5,6 +5,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Zap, Grid3X3, Droplets, CheckCircle } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading'
+import AnimationWrapper from '../../components/AnimationWrapper'
 import { PROCESS_STEPS } from '../../lib/constants'
 
 // Register ScrollTrigger plugin
@@ -73,14 +74,15 @@ export default function ProcessPage() {
   }, [])
 
   return (
-    <div className="min-h-screen">
-      {/* Simple Hero Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-brand-cream-50 to-brand-cream-100">
+    <AnimationWrapper>
+      <div className="min-h-screen overflow-hidden">
+        {/* Simple Hero Section */}
+        <section className="animate-hero py-16 lg:py-24 bg-gradient-to-br from-brand-cream-50 to-brand-cream-100">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-playfair font-bold text-4xl lg:text-5xl xl:text-6xl text-brand-navy-900 mb-6">
+          <h1 className="animate-hero-headline font-playfair font-bold text-4xl lg:text-5xl xl:text-6xl text-brand-navy-900 mb-6">
             Our Manufacturing Process
           </h1>
-          <p className="text-brand-slate-600 text-lg lg:text-xl max-w-3xl mx-auto">
+          <p className="animate-hero-tagline text-brand-slate-600 text-lg lg:text-xl max-w-3xl mx-auto">
             From premium raw materials to finished excellence
           </p>
         </div>
@@ -132,7 +134,7 @@ export default function ProcessPage() {
                   </div>
 
                   {/* Central Circle */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-brand-gold-500 rounded-full border-2 border-white shadow-md z-10 timeline-connector-dot opacity-0 hidden lg:block"></div>
+                  <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-yellow-600 rounded-full border-2 border-white shadow-md z-10 timeline-connector-dot opacity-0 hidden lg:block"></div>
 
                   {/* Content on Right */}
                   <div className="flex-1 pl-12 lg:pl-16">
@@ -164,7 +166,7 @@ export default function ProcessPage() {
             <div className="grid md:grid-cols-3 gap-8 mt-12">
               <div className="bg-white p-8 rounded-2xl shadow-premium border-2 border-brand-gold-100 hover:border-brand-gold-300 transition-all duration-300 group">
                 <div className="w-16 h-16 bg-gradient-to-br from-brand-gold-400 to-brand-gold-600 rounded-xl flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
-                  <Zap className="w-8 h-8 text-white" />
+                  <Zap className="w-8 h-8" />
                 </div>
                 <h4 className="font-playfair font-semibold text-xl text-brand-navy-900 mb-3">
                   ISO Certified
@@ -176,7 +178,7 @@ export default function ProcessPage() {
               
               <div className="bg-white p-8 rounded-2xl shadow-premium border-2 border-brand-gold-100 hover:border-brand-gold-300 transition-all duration-300 group">
                 <div className="w-16 h-16 bg-gradient-to-br from-brand-gold-400 to-brand-gold-600 rounded-xl flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
-                  <Grid3X3 className="w-8 h-8 text-white" />
+                  <Grid3X3 className="w-8 h-8" />
                 </div>
                 <h4 className="font-playfair font-semibold text-xl text-brand-navy-900 mb-3">
                   Real-time Testing
@@ -188,7 +190,7 @@ export default function ProcessPage() {
               
               <div className="bg-white p-8 rounded-2xl shadow-premium border-2 border-brand-gold-100 hover:border-brand-gold-300 transition-all duration-300 group">
                 <div className="w-16 h-16 bg-gradient-to-br from-brand-gold-400 to-brand-gold-600 rounded-xl flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
-                  <CheckCircle className="w-8 h-8 text-white" />
+                  <CheckCircle className="w-8 h-8" />
                 </div>
                 <h4 className="font-playfair font-semibold text-xl text-brand-navy-900 mb-3">
                   Zero Defects
@@ -214,12 +216,13 @@ export default function ProcessPage() {
           </p>
           <a
             href="/contact"
-            className="inline-flex items-center justify-center px-8 py-4 bg-brand-gold-500 hover:bg-brand-gold-500/90 text-white font-semibold rounded-xl transition-all duration-300 gold-sheen text-lg"
+            className="inline-flex items-center justify-center px-8 py-4 ring-1 ring-grey-100  text-yellow-600 font-semibold rounded-xl transition-all duration-300  text-lg"
           >
             Schedule a Visit
           </a>
         </div>
       </section>
-    </div>
+      </div>
+    </AnimationWrapper>
   )
 }

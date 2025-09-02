@@ -10,7 +10,7 @@
   /* Primary Colors */
   --brand-primary: #1B365D;
   --brand-secondary: #E67E22;
-  --brand-background: #F9F9F9;
+  --brand-background: #F9F6EE;
   --brand-white: #FFFFFF;
   
   /* Text Colors */
@@ -48,7 +48,7 @@ body {
   font-family: 'Open Sans', system-ui, sans-serif;
   line-height: 1.6;
   color: var(--text-primary);
-  background-color: var(--brand-white);
+  background-color: #F9F6EE;
 }
 
 /* Typography */

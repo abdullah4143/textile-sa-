@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Star } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading'
+import AnimationWrapper from '../../components/AnimationWrapper'
 import { PRODUCT_CATEGORIES } from '../../lib/constants'
 import { STOCK_IMAGES, PRODUCT_DETAILS } from '../../lib/images'
 
@@ -13,48 +14,49 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-gray-50 to-gray-100">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-playfair font-bold text-4xl lg:text-5xl xl:text-6xl text-gray-900 mb-6">
-            Our Products
-          </h1>
-          <p className="text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-            Discover our comprehensive range of premium textile products, 
-            crafted with precision and designed for excellence.
-          </p>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="#categories"
-              className="bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
-            >
-              Browse Categories
-            </Link>
-            <Link
-              href="/contact"
-              className="border-2 border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-600 hover:text-white transition-colors"
-            >
-              Request Quote
-            </Link>
+    <AnimationWrapper>
+      <div className="pt-20 overflow-hidden">
+        {/* Hero Section */}
+        <section className="animate-hero py-16 lg:py-24 bg-gradient-to-br from-gray-50 to-gray-100">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="animate-hero-headline font-playfair font-bold text-4xl lg:text-5xl xl:text-6xl text-gray-900 mb-6">
+              Our Products
+            </h1>
+            <p className="animate-hero-tagline text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+              Discover our comprehensive range of premium textile products, 
+              crafted with precision and designed for excellence.
+            </p>
+            
+            <div className="animate-hero-cta flex flex-wrap justify-center gap-4">
+              <Link
+                href="#categories"
+                className="hover-scale bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
+              >
+                Browse Categories
+              </Link>
+              <Link
+                href="/contact"
+                className="hover-scale border-2 border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-600 hover:text-white transition-colors"
+              >
+                Request Quote
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Product Categories */}
-      <section id="categories" className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Product Categories"
-            subtitle="Our Specialties"
-            description="We specialize in manufacturing high-quality textiles across multiple categories, serving diverse industries and applications."
-            centered
-          />
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-            {PRODUCT_CATEGORIES.map((category) => (
-              <div key={category.id} className="group bg-white border-2 border-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:border-yellow-300 transition-all duration-300">
+        {/* Product Categories */}
+        <section id="categories" className="animate-section py-16 lg:py-24 bg-white">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Product Categories"
+              subtitle="Our Specialties"
+              description="We specialize in manufacturing high-quality textiles across multiple categories, serving diverse industries and applications."
+              centered
+            />
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+              {PRODUCT_CATEGORIES.map((category, index) => (
+                <div key={category.id} className={`animate-fade-in-stagger-${Math.min(index + 1, 4)} group hover-lift bg-white border-2 border-gray-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:border-yellow-300 transition-all duration-300`}>
                 <div className="aspect-[4/3] relative overflow-hidden">
                   <img
                     src={STOCK_IMAGES[category.image.replace('.jpg', '') as keyof typeof STOCK_IMAGES] || STOCK_IMAGES.hero}
@@ -101,109 +103,21 @@ export default function ProductsPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Featured Products */}
-      <section className="py-16 lg:py-24 bg-gray-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Featured Products"
-            subtitle="Best Sellers"
-            description="Our most popular products trusted by customers worldwide for their exceptional quality and performance."
-            centered
-          />
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-            {PRODUCT_DETAILS.slice(0, 6).map((product) => (
-              <div key={product.id} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-                <div className="aspect-[4/3] relative overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      Featured
-                    </span>
-                  </div>
-                </div>
+        </section>
+        
+        {/* Quality Assurance */}
+        <section className="animate-section py-16 lg:py-24 bg-white">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div className="animate-fade-in-left">
+                <SectionHeading
+                  title="Quality You Can Trust"
+                  subtitle="Our Promise"
+                  description="Every product we manufacture undergoes rigorous quality control processes to ensure it meets international standards."
+                />
                 
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-xl font-semibold text-gray-900">
-                      {product.name}
-                    </h3>
-                    <div className="flex items-center">
-                      <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                      <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                      <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                      <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                      <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                    </div>
-                  </div>
-                  
-                  <p className="text-gray-600 mb-4 text-sm leading-relaxed">
-                    {product.description}
-                  </p>
-                  
-                  <div className="mb-4">
-                    <div className="text-lg font-bold text-yellow-600 mb-2">
-                      {product.price}
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <div>
-                        <span className="text-sm font-semibold text-gray-700">Colors: </span>
-                        <span className="text-sm text-gray-600">{product.colors.slice(0, 3).join(', ')}</span>
-                        {product.colors.length > 3 && (
-                          <span className="text-sm text-gray-500"> +{product.colors.length - 3} more</span>
-                        )}
-                      </div>
-                      <div>
-                        <span className="text-sm font-semibold text-gray-700">Sizes: </span>
-                        <span className="text-sm text-gray-600">{product.sizes.slice(0, 3).join(', ')}</span>
-                        {product.sizes.length > 3 && (
-                          <span className="text-sm text-gray-500"> +{product.sizes.length - 3} more</span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex gap-2">
-                    <Link
-                      href={`/products/${product.category}`}
-                      className="flex-1 bg-yellow-600 text-white text-center py-3 px-4 rounded-lg font-semibold hover:bg-yellow-700 transition-colors"
-                    >
-                      View Details
-                    </Link>
-                    <Link
-                      href="/contact"
-                      className="flex-1 border-2 border-yellow-600 text-yellow-600 text-center py-3 px-4 rounded-lg font-semibold hover:bg-yellow-600 hover:text-white transition-colors"
-                    >
-                      Get Quote
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quality Assurance */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionHeading
-                title="Quality You Can Trust"
-                subtitle="Our Promise"
-                description="Every product we manufacture undergoes rigorous quality control processes to ensure it meets international standards."
-              />
-              
-              <div className="mt-8 space-y-6">
-                <div className="flex items-start space-x-4">
+                <div className="mt-8 space-y-6">
+                  <div className="flex items-start space-x-4">
                   <div className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <span className="text-yellow-600 font-semibold text-sm">✓</span>
                   </div>
@@ -245,7 +159,7 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            <div className="relative">
+            <div className="animate-fade-in-right relative">
               <img
                 src={STOCK_IMAGES.factoryFloor}
                 alt="Quality control process"
@@ -256,33 +170,34 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-gray-900">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-playfair font-bold text-4xl lg:text-5xl text-white mb-6">
-            Need Custom Products?
-          </h2>
-          <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-            We specialize in custom manufacturing. Whether you need specific designs, 
-            colors, or specifications, we can bring your vision to life.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-700 transition-colors"
-            >
-              Request Custom Quote
-            </Link>
-            <Link
-              href="/gallery"
-              className="border-2 border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-600 hover:text-white transition-colors"
-            >
-              View Our Gallery
-            </Link>
-          </div>
+        {/* CTA Section */}
+        <section className="animate-section py-16 lg:py-24 bg-gray-900">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="animate-fade-in-up font-playfair font-bold text-4xl lg:text-5xl text-white mb-6">
+              Need Custom Products?
+            </h2>
+            <p className="animate-fade-in-up text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+              We specialize in custom manufacturing. Whether you need specific designs, 
+              colors, or specifications, we can bring your vision to life.
+            </p>
+            
+            <div className="animate-fade-in-up flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="/contact"
+                className="hover-scale bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-700 transition-colors"
+              >
+                Request Custom Quote
+              </Link>
+              <Link
+                href="/gallery"
+                className="hover-scale border-2 border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-600 hover:text-white transition-colors"
+              >
+                View Our Gallery
+              </Link>
+            </div>
         </div>
       </section>
-    </div>
+      </div>
+    </AnimationWrapper>
   )
 }

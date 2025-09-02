@@ -186,8 +186,11 @@ const initGalleryAnimations = () => {
 
 // Form Animations
 const initFormAnimations = () => {
-  // Form container fade in
+  // Form container fade in - skip elements inside .no-animations containers
   gsap.utils.toArray('.animate-form-fade-in').forEach((element: any) => {
+    // Skip if element is inside a .no-animations container
+    if (element.closest('.no-animations')) return;
+    
     gsap.fromTo(element,
       { y: 40, opacity: 0 },
       {
@@ -205,9 +208,12 @@ const initFormAnimations = () => {
     )
   })
 
-  // Staggered form field animations
+  // Staggered form field animations - skip elements inside .no-animations containers
   for (let i = 1; i <= 4; i++) {
     gsap.utils.toArray(`.animate-form-field-${i}`).forEach((element: any) => {
+      // Skip if element is inside a .no-animations container
+      if (element.closest('.no-animations')) return;
+      
       gsap.fromTo(element,
         { y: 30, opacity: 0 },
         {
@@ -226,6 +232,28 @@ const initFormAnimations = () => {
       )
     })
   }
+
+  // Also handle animate-fade-in-up elements that might be in forms
+  gsap.utils.toArray('.animate-fade-in-up').forEach((element: any) => {
+    // Skip if element is inside a .no-animations container
+    if (element.closest('.no-animations')) return;
+    
+    gsap.fromTo(element,
+      { y: 50, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 85%',
+          end: 'top 50%',
+          toggleActions: 'play none none reverse'
+        }
+      }
+    )
+  })
 }
 
 // Hover animations for interactive elements

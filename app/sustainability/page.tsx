@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Leaf, Recycle, Droplets, Sun, Users, Globe } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading'
+import AnimationWrapper from '../../components/AnimationWrapper'
 import { STOCK_IMAGES } from '../../lib/images'
 
 export const metadata: Metadata = {
@@ -80,14 +81,15 @@ const certifications = [
 
 export default function SustainabilityPage() {
   return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section 
-        className="relative py-24 lg:py-32 bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${STOCK_IMAGES.sustainability})`,
-        }}
-      >
+    <AnimationWrapper>
+      <div className="pt-20 overflow-hidden">
+        {/* Hero Section */}
+        <section 
+          className="animate-hero relative py-24 lg:py-32 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${STOCK_IMAGES.sustainability})`,
+          }}
+        >
         <div className="absolute inset-0 bg-black/50"></div>
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="font-playfair font-bold text-5xl lg:text-6xl xl:text-7xl text-white mb-6">
@@ -350,6 +352,7 @@ export default function SustainabilityPage() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </AnimationWrapper>
   )
 }

@@ -24,10 +24,10 @@ export const CONTACT_INFO = {
     country: 'Pakistan',
   },
   phone: {
-    main: '+92-41-8410089',
+    main: '+92-341-8410089',
     // Keeping sales/support same as main for now, unless otherwise specified
-    sales: '+92-41-8410089',
-    support: '+92-41-8410089',
+    sales: '+92-341-8410089',
+    support: '+92-341-8410089',
   },
   email: {
     main: 'marketing@textiles-sa.com',

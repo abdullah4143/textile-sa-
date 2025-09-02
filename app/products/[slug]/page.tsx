@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Star, CheckCircle, Truck, Shield, Award } from 'lucide-react'
 import SectionHeading from '../../../components/SectionHeading'
+import AnimationWrapper from '../../../components/AnimationWrapper'
 import { PRODUCT_CATEGORIES } from '../../../lib/constants'
 import { PRODUCT_DETAILS, STOCK_IMAGES } from '../../../lib/images'
 
@@ -66,9 +67,10 @@ export default function ProductCategoryPage({ params }: ProductCategoryPageProps
   ]
 
   return (
-    <div className="pt-20">
-      {/* Breadcrumb */}
-      <section className="py-6 bg-gray-50">
+    <AnimationWrapper>
+      <div className="pt-20 overflow-hidden">
+        {/* Breadcrumb */}
+        <section className="py-6 bg-gray-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-2 text-sm">
             <Link href="/" className="text-gray-500 hover:text-gray-700">Home</Link>
@@ -159,9 +161,6 @@ export default function ProductCategoryPage({ params }: ProductCategoryPageProps
                     </p>
                     
                     <div className="mb-4">
-                      <div className="text-lg font-bold text-yellow-600 mb-3">
-                        {product.price}
-                      </div>
                       
                       <div className="space-y-2 text-sm">
                         <div>
@@ -334,6 +333,7 @@ export default function ProductCategoryPage({ params }: ProductCategoryPageProps
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </AnimationWrapper>
   )
 }

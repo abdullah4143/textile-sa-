@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { Metadata } from 'next'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, CheckCircle } from 'lucide-react'
 import SectionHeading from '../../components/SectionHeading'
+import AnimationWrapper from '../../components/AnimationWrapper'
 import { CONTACT_INFO, COMPANY_INFO } from '../../lib/constants'
 import { STOCK_IMAGES } from '../../lib/images'
 
@@ -25,25 +26,50 @@ export default function ContactPage() {
   })
 
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setError('')
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    alert('Thank you for your message! We will get back to you soon.')
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      phone: '',
-      subject: '',
-      message: '',
-      productInterest: ''
-    })
-    setIsSubmitting(false)
+    try {
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        setIsSubmitted(true)
+        setFormData({
+          name: '',
+          email: '',
+          company: '',
+          phone: '',
+          subject: '',
+          message: '',
+          productInterest: ''
+        })
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          setIsSubmitted(false)
+        }, 5000)
+      } else {
+        setError(result.message || 'Something went wrong. Please try again.')
+      }
+    } catch (error) {
+      console.error('Submission error:', error)
+      setError('Network error. Please check your connection and try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -54,39 +80,40 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section 
-        className="relative py-24 lg:py-32 bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${STOCK_IMAGES.contactHero})`,
-        }}
-      >
-        <div className="absolute inset-0 bg-black/60"></div>
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-playfair font-bold text-5xl lg:text-6xl xl:text-7xl text-white mb-6">
-            Contact Us
-          </h1>
-          <p className="text-xl lg:text-2xl text-white/90 max-w-3xl mx-auto">
-            Get in touch to discuss your textile needs
-          </p>
-        </div>
-      </section>
+    <AnimationWrapper>
+      <div className="pt-20 overflow-hidden">
+        {/* Hero Section */}
+        <section 
+          className="animate-hero relative py-24 lg:py-32 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${STOCK_IMAGES.contactHero})`,
+          }}
+        >
+          <div className="absolute inset-0 bg-black/60"></div>
+          <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="animate-hero-headline font-playfair font-bold text-5xl lg:text-6xl xl:text-7xl text-white mb-6">
+              Contact Us
+            </h1>
+            <p className="animate-hero-tagline text-xl lg:text-2xl text-white/90 max-w-3xl mx-auto">
+              Get in touch to discuss your textile needs
+            </p>
+          </div>
+        </section>
 
-      {/* Contact Form & Info */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Contact Form */}
-            <div>
-              <SectionHeading
-                title="Send us a Message"
-                subtitle="Get in Touch"
-                description="Fill out the form below and we'll get back to you within 24 hours"
-              />
-              
-              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Contact Form & Info */}
+        <section className="animate-section py-16 lg:py-24 bg-white">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+              {/* Contact Form */}
+              <div className="animate-fade-in-left">
+                <SectionHeading
+                  title="Send us a Message"
+                  subtitle="Get in Touch"
+                  description="Fill out the form below and we'll get back to you within 24 hours"
+                />
+                
+                <form onSubmit={handleSubmit} className="animate-form-fade-in mt-8 space-y-6">
+                  <div className="animate-form-field-1 grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                       Full Name *
@@ -120,7 +147,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="animate-form-field-2 grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
                       Company Name
@@ -152,7 +179,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div>
+                <div className="animate-form-field-3">
                   <label htmlFor="productInterest" className="block text-sm font-medium text-gray-700 mb-2">
                     Product Interest
                   </label>
@@ -206,6 +233,24 @@ export default function ContactPage() {
                   />
                 </div>
 
+                {/* Success Message */}
+                {isSubmitted && (
+                  <div className="animate-form-field-success bg-green-50 border border-green-200 rounded-xl p-4 text-green-700">
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-5 h-5" />
+                      <p className="font-medium">Message sent successfully!</p>
+                    </div>
+                    <p className="text-sm mt-1">We'll get back to you within 24 hours.</p>
+                  </div>
+                )}
+
+                {/* Error Message */}
+                {error && (
+                  <div className="animate-form-field-error bg-red-50 border border-red-200 rounded-xl p-4 text-red-700">
+                    <p className="text-sm">{error}</p>
+                  </div>
+                )}
+
                 <div>
                   <button
                     type="submit"
@@ -219,7 +264,7 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Information */}
-            <div>
+            <div className="animate-fade-in-right">
               <SectionHeading
                 title="Contact Information"
                 subtitle="Reach Out"
@@ -228,7 +273,7 @@ export default function ContactPage() {
               
               <div className="mt-8 space-y-8">
                 {/* Address */}
-                <div className="flex items-start space-x-4">
+                <div className="animate-fade-in-up flex items-start space-x-4">
                   <div className="flex-shrink-0 w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                     <MapPin className="w-6 h-6 text-yellow-600" />
                   </div>
@@ -243,7 +288,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Phone */}
-                <div className="flex items-start space-x-4">
+                <div className="animate-fade-in-up flex items-start space-x-4">
                   <div className="flex-shrink-0 w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                     <Phone className="w-6 h-6 text-yellow-600" />
                   </div>
@@ -258,7 +303,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Email */}
-                <div className="flex items-start space-x-4">
+                <div className="animate-fade-in-up flex items-start space-x-4">
                   <div className="flex-shrink-0 w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                     <Mail className="w-6 h-6 text-yellow-600" />
                   </div>
@@ -273,7 +318,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Business Hours */}
-                <div className="flex items-start space-x-4">
+                <div className="animate-fade-in-up flex items-start space-x-4">
                   <div className="flex-shrink-0 w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                     <Clock className="w-6 h-6 text-yellow-600" />
                   </div>
@@ -290,19 +335,19 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
 
-      {/* Map Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Our Location"
-            subtitle="Visit Us"
-            description="Located in the heart of Karachi's industrial area, we welcome visitors to our facility"
-            centered
-          />
-          
-          <div className="mt-12 bg-white p-6 rounded-2xl shadow-lg">
+        {/* Map Section */}
+        <section className="animate-section py-16 bg-gray-50">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Our Location"
+              subtitle="Visit Us"
+              description="Located in the heart of Karachi's industrial area, we welcome visitors to our facility"
+              centered
+            />
+            
+            <div className="animate-fade-in-up mt-12 bg-white p-6 rounded-2xl shadow-lg">
             <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
               <p className="text-gray-500 text-center">
                 Interactive map would be embedded here<br />
@@ -311,35 +356,36 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-gray-900">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-playfair font-bold text-4xl lg:text-5xl text-white mb-6">
-            Ready to Get Started?
-          </h2>
-          <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-            Let's discuss your textile requirements and see how we can help 
-            bring your vision to life with our quality products and services.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={`tel:${CONTACT_INFO.phone.main}`}
-              className="bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-700 transition-colors"
-            >
-              Call Us Now
-            </a>
-            <a
-              href={`mailto:${CONTACT_INFO.email.main}`}
-              className="border-2 border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-600 hover:text-white transition-colors"
-            >
-              Send Email
+        {/* CTA Section */}
+        <section className="animate-section py-16 lg:py-24 bg-gray-900">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="animate-fade-in-up font-playfair font-bold text-4xl lg:text-5xl text-white mb-6">
+              Ready to Get Started?
+            </h2>
+            <p className="animate-fade-in-up text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+              Let's discuss your textile requirements and see how we can help 
+              bring your vision to life with our quality products and services.
+            </p>
+            
+            <div className="animate-fade-in-up flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href={`tel:${CONTACT_INFO.phone.main}`}
+                className="hover-scale bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-700 transition-colors"
+              >
+                Call Us Now
+              </a>
+              <a
+                href={`mailto:${CONTACT_INFO.email.main}`}
+                className="hover-scale border-2 border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-yellow-600 hover:text-white transition-colors"
+              >
+                Send Email
             </a>
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </AnimationWrapper>
   )
 }

@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import { BRAND_COLORS, TYPOGRAPHY, SPACING, RADIUS, SHADOWS } from '../../lib/colors'
 import Button from '../../components/Button'
+import AnimationWrapper from '../../components/AnimationWrapper'
 
 export const metadata: Metadata = {
   title: 'Style Guide | Textiles S.A',
@@ -9,8 +10,9 @@ export const metadata: Metadata = {
 
 export default function StyleGuidePage() {
   return (
-    <div className="min-h-screen section-background py-24">
-      <div className="section-container">
+    <AnimationWrapper>
+      <div className="min-h-screen section-background py-24 overflow-hidden">
+        <div className="section-container">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-16">
@@ -406,6 +408,7 @@ export default function StyleGuidePage() {
           </section>
         </div>
       </div>
-    </div>
+      </div>
+    </AnimationWrapper>
   )
 }

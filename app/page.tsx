@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <AnimationWrapper>
-      <div className="overflow-hidden">
+    <div className="overflow-hidden">
+      <AnimationWrapper>
         {/* Hero Section - Gradient Background with Clean Headline */}
         <div className="animate-hero">
           <MinimalHero />
@@ -34,12 +34,12 @@ export default function HomePage() {
         <div className="animate-section">
           <MinimalGallery />
         </div>
+      </AnimationWrapper>
 
-        {/* Inquiry Form - Main CTA */}
-        <div className="animate-section">
-          <InquiryForm />
-        </div>
+      {/* Inquiry Form - Main CTA (No Animation) */}
+      <div className="no-animations">
+        <InquiryForm />
       </div>
-    </AnimationWrapper>
+    </div>
   )
 }

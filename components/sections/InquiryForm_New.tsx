@@ -14,6 +14,7 @@ export default function InquiryForm() {
   
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [error, setError] = useState('')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({
@@ -25,22 +26,40 @@ export default function InquiryForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setError('')
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        setIsSubmitted(true)
+        // Reset form after 5 seconds and hide success message
+        setTimeout(() => {
+          setIsSubmitted(false)
+          setFormData({
+            name: '',
+            email: '',
+            phone: '',
+            message: ''
+          })
+        }, 5000)
+      } else {
+        setError(result.message || 'Something went wrong. Please try again.')
+      }
+    } catch (error) {
+      console.error('Submission error:', error)
+      setError('Network error. Please check your connection and try again.')
+    } finally {
       setIsSubmitting(false)
-      setIsSubmitted(true)
-      // Reset form after success message
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          message: ''
-        })
-      }, 3000)
-    }, 2000)
+    }
   }
 
   if (isSubmitted) {
@@ -150,6 +169,13 @@ export default function InquiryForm() {
                 required
               />
             </div>
+
+            {/* Error Message */}
+            {error && (
+              <div className="animate-form-field-error bg-red-50 border border-red-200 rounded-xl p-4 text-red-700">
+                <p className="text-sm">{error}</p>
+              </div>
+            )}
 
             {/* Submit Button */}
             <div className="text-center pt-4 animate-form-field-4">
